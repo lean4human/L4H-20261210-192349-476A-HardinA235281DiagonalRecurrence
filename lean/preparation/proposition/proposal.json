@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the $(m+1)\\times(m+1)$ arrays with entries in $\\{0,1,2,3\\}$",
+      "id": "grid",
+      "lean_fragment": "private abbrev hardinA235281Grid (m : ℕ) := Fin (m + 1) → Fin (m + 1) → Fin 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous $2\\times2$ block has absolute difference $4$ between the sums along its two diagonals",
+      "id": "local-condition",
+      "lean_fragment": "private def hardinA235281Legal {m : ℕ} (a : hardinA235281Grid m) : Prop :=\n  ∀ (i j : Fin m),\n    Int.natAbs (((a i.castSucc j.castSucc).val : ℤ) + ((a i.succ j.succ).val : ℤ) -\n      (((a i.castSucc j.succ).val : ℤ) + ((a i.succ j.castSucc).val : ℤ))) = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each assignment to the indexed cells counts separately.",
+      "id": "literal-integer-count",
+      "lean_fragment": "private noncomputable def hardinA235281Count (m : ℕ) : ℤ :=\n  Nat.card {a : hardinA235281Grid m // hardinA235281Legal a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at index $1$. With $m\\ge 1$, the left-hand index $n=m+7$ ranges over all integers $n\\ge 8$.",
+      "id": "index-domain",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin’s conjecture asserts that for every integer $m\\ge 1$,\n\n$$\na(m+7)=a(m+6)+9a(m+5)-9a(m+4)-26a(m+3)+26a(m+2)+24a(m+1)-24a(m).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    hardinA235281Count (m + 7) =\n      hardinA235281Count (m + 6) + 9 * hardinA235281Count (m + 5) -\n      9 * hardinA235281Count (m + 4) - 26 * hardinA235281Count (m + 3) +\n      26 * hardinA235281Count (m + 2) + 24 * hardinA235281Count (m + 1) -\n      24 * hardinA235281Count m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an identity over the integers.",
+      "id": "integer-codomain",
+      "lean_fragment": "private noncomputable def hardinA235281Count (m : ℕ) : ℤ :=\n  Nat.card {a : hardinA235281Grid m // hardinA235281Legal a}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d8613d6a2ddc7259267cebe481bfbaf877a4910",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts every indexed filling of the prescribed square and states the exact signed seven-lag equality after shifting the source index by seven. The registered upstream theorem covers all admissible indices.",
+      "credit": "R. H. Hardin is credited on OEIS A235281 on 5 January 2014. A235289 repeats the diagonal identity. The later Trureturing proof is recorded by Blueprint Theorem 1.1 and the pinned result declaration.",
+      "motivation": "The published empirical formula predicts square-array counts from seven preceding counts. Settling it establishes the diagonal recurrence over the full positive-index domain.",
+      "statement": "For each positive integer $m$, let $a(m)$ count the $(m+1)\\times(m+1)$ arrays with entries in $\\{0,1,2,3\\}$ for which every contiguous $2\\times2$ block has absolute difference $4$ between the sums along its two diagonals. Each assignment to the indexed cells counts separately.\n\nHardin’s conjecture asserts that for every integer $m\\ge 1$,\n\n$$\na(m+7)=a(m+6)+9a(m+5)-9a(m+4)-26a(m+3)+26a(m+2)+24a(m+1)-24a(m).\n$$",
+      "title": "Hardin’s seven-lag recurrence conjecture for constant-stress square arrays (OEIS A235281)"
+    },
+    "zh": {
+      "contribution": "形式化逐一计数满足相邻二乘二子块条件的方阵填法，将原式左端下标平移七位，精确表达各滞后项的整数系数与符号。固定上游定理覆盖全部允许下标。",
+      "credit": "原问题归属 OEIS A235281 署名的 R. H. Hardin，条目署期为 2014 年 1 月 5 日。A235289 重述对角线递推。后续解答由 Trureturing 固定蓝图定理 1.1 及对应 Lean 声明登记。",
+      "motivation": "原条目根据数据提出由前七项确定后续恒应力方阵计数的经验递推。证明它可以确定所有正整数下标的对角线递推关系。",
+      "statement": "对每个正整数 $m$，令 $a(m)$ 为满足下列条件的 $(m+1)\\times(m+1)$ 方阵个数。每个元素都属于 $\\{0,1,2,3\\}$，且每个连续的 $2\\times2$ 子块中，两条对角线的元素之和相差的绝对值为 $4$。按各位置上的元素计数，每一种填法单独计入。\n\nHardin 猜想，对每个整数 $m\\ge 1$，都有\n\n$$\na(m+7)=a(m+6)+9a(m+5)-9a(m+4)-26a(m+3)+26a(m+2)+24a(m+1)-24a(m).\n$$",
+      "title": "Hardin 的恒应力方阵七阶递推猜想（OEIS A235281）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192349-476A-HardinA235281DiagonalRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first permitted base index is one and the first left-hand index is eight, since the source offset is one and the largest lag is seven.",
+    "correspondence": {
+      "conclusion": "The displayed equality has precisely the seven original coefficients and shifted arguments, and applies to each admissible left index.",
+      "correspondence": "Writing n = m + 7 identifies every term on both sides with the original empirical recurrence. The pinned Trureturing theorem has the same statement using T(m,m).",
+      "definitions": "The finite indexed grid, absolute difference of adjacent diagonal sums, and integer cardinality faithfully model the source counts.",
+      "hypotheses": "Each recurrence base index is a positive natural number, equivalent to the source starting at index one.",
+      "reviewer": "site-review-3-kcru7duOsH2KKbFxEdPli2EENkurgJYRh9MfvtFg0",
+      "scope": "The square diagonal is the original conjecture. Rectangular axis recurrences and alphabet comparisons have distinct source positions and recorded problem numbers or follow-up gaps.",
+      "source_statement": "The archived A235281 heading, offset, and sole empirical formula define the complete original conjecture, also repeated as the A235289 diagonal."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own grid, legality and count. The separately pinned upstream proof imports the rectangular recurrence whose T uses the same finite count.",
+    "domains": "Natural positive indices specify finite square arrays, with entry values zero through three and recurrence arithmetic in integers.",
+    "nonvacuity": "There are positive indices and actual legal arrays, for example the two-by-two checkerboard of zeros and twos, which extends to larger squares.",
+    "preparer": "site-publication-2d8613d6a2ddc7259267cebe481bfbaf877a4910",
+    "reviewer": "site-review-3-kcru7duOsH2KKbFxEdPli2EENkurgJYRh9MfvtFg0",
+    "source_sha256": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187",
+    "target_digest": "276f0c0a3c69b84a78ada0f9c97e5e3e282e5c2da0058b69129b51df892c18dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235281, FORMULA (%F), sole line marked “Empirical”. The heading defines the square counts and OFFSET (%O) gives 1,1. A235281 CROSSREFS (%Y) names A235289, whose FORMULA (%F) repeats the identity on its diagonal.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits R. H. Hardin and marks the identity empirical. The TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA235281DiagonalRecurrence.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves it for all m ≥ 1.",
+    "revision": "2d8613d6a2ddc7259267cebe481bfbaf877a4910",
+    "sha256": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187"
+  },
+  "source_digest": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187",
+  "sources": {
+    "README.md": {
+      "sha256": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev hardinA235281Grid (m : ℕ) := Fin (m + 1) → Fin (m + 1) → Fin 4\n\n/-- Every adjacent block has absolute diagonal sum difference four. -/\nprivate def hardinA235281Legal {m : ℕ} (a : hardinA235281Grid m) : Prop :=\n  ∀ (i j : Fin m),\n    Int.natAbs (((a i.castSucc j.castSucc).val : ℤ) + ((a i.succ j.succ).val : ℤ) -\n      (((a i.castSucc j.succ).val : ℤ) + ((a i.succ j.castSucc).val : ℤ))) = 4\n\n/-- Count arrays by their indexed cell assignments and use integers for the signed recurrence. -/\nprivate noncomputable def hardinA235281Count (m : ℕ) : ℤ :=\n  Nat.card {a : hardinA235281Grid m // hardinA235281Legal a}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    hardinA235281Count (m + 7) =\n      hardinA235281Count (m + 6) + 9 * hardinA235281Count (m + 5) -\n      9 * hardinA235281Count (m + 4) - 26 * hardinA235281Count (m + 3) +\n      26 * hardinA235281Count (m + 2) + 24 * hardinA235281Count (m + 1) -\n      24 * hardinA235281Count m\n",
+    "state": "preparing",
+    "target_digest": "276f0c0a3c69b84a78ada0f9c97e5e3e282e5c2da0058b69129b51df892c18dc"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1 the grid has two rows and two columns, matching the first listed array size.",
+      "clause": "grid",
+      "conclusion": "The grid type has exactly the required dimensions and the literal four-element alphabet.",
+      "definitions": "The two Fin (m + 1) arguments specify rows and columns and Fin 4 specifies exactly the four entries.",
+      "dependencies": "The type uses Mathlib natural numbers, Fin and function types, together with the separately defined legality predicate.",
+      "hypotheses": "The positivity hypothesis is supplied by the enclosing target and permits every index in the OEIS offset.",
+      "nonvacuity": "The finite function type contains all square fillings, including the constant fillings before the legal predicate is applied.",
+      "quantifiers": "For every positive natural index m the array type contains all functions on an indexed square.",
+      "scope_and_credit": "This definition translates the heading of Hardin’s A235281 and the diagonal specialization of A235289.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 there is precisely one upper-left block coordinate pair and both successor indices exist.",
+      "clause": "local-condition",
+      "conclusion": "The equation sets the absolute difference of the two diagonal sums to four in every contiguous two-by-two block.",
+      "definitions": "The castSucc and succ coordinates select neighboring rows and columns, and Int.natAbs takes the absolute difference of their integer sums.",
+      "dependencies": "The predicate depends on the grid type, values of Fin elements, integer addition and subtraction, and Int.natAbs.",
+      "hypotheses": "All arrays have entries in Fin 4 by their type and the target uses each positive index m.",
+      "nonvacuity": "The two-by-two filling with entries 2, 0 in the first row and 0, 2 in the second satisfies the predicate.",
+      "quantifiers": "The predicate universally quantifies both upper-left block coordinates i and j over Fin m.",
+      "scope_and_credit": "Hardin’s sequence heading supplies the block condition, and the examples are consistent with taking the absolute difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive index has a two-by-two array, for which the archived sequence lists twenty legal fillings.",
+      "clause": "literal-integer-count",
+      "conclusion": "The integer-valued count agrees with the literal sequence term a(m), preserving multiplicities of distinct positional fillings.",
+      "definitions": "Nat.card counts distinct subtype elements determined by their indexed cell assignments, and the result is cast to integers.",
+      "dependencies": "The count uses the grid and legal predicate above and the standard finite cardinality operation Nat.card.",
+      "hypotheses": "Finiteness follows from the finite row, column and alphabet types, without a further enumeration assumption.",
+      "nonvacuity": "A checkerboard of zeros and twos supplies a legal filling for every positive square size, so the count has concrete members.",
+      "quantifiers": "For each index m the subtype ranges over every entire grid that satisfies the universally quantified block predicate.",
+      "scope_and_credit": "The indexed arrays are the objects counted in Hardin’s A235281, also identified with the diagonal of A235289.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case m = 1 uses indices one through eight, while m = 0 is excluded consistently with the published offset.",
+      "clause": "index-domain",
+      "conclusion": "All left indices n at least eight are covered by the positive base index m = n minus seven.",
+      "definitions": "The change of variable n = m + 7 identifies the left-hand sequence index in the OEIS formula.",
+      "dependencies": "Natural addition and the lower-bound hypothesis implement the reindexing, and the recurrence uses the defined integer count.",
+      "hypotheses": "The offset is 1,1 in the original entry, so the earliest valid left index with seven available preceding terms is eight.",
+      "nonvacuity": "The index domain contains one and every larger natural number, so the universal assertion has substantive instances.",
+      "quantifiers": "The proposition ranges over every natural m satisfying 1 ≤ m, which is equivalent to every positive integer m.",
+      "scope_and_credit": "The positive offset comes from A235281 OFFSET and the original FORMULA includes the seventh lag.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the equation gives a(8) from a(7) through a(1), covering the first permissible recurrence instance.",
+      "clause": "signed-recurrence",
+      "conclusion": "Substitution n = m + 7 transforms the original seven signed lag coefficients into exactly 1, 9, -9, -26, 26, 24, -24 at indices m+6 through m.",
+      "definitions": "Each hardinA235281Count at a shifted index is the legal square count a at that index.",
+      "dependencies": "The equality uses the literal integer count and natural index shifts, with Mathlib supplying integer arithmetic.",
+      "hypotheses": "Only the positive base index and the four-symbol legal-grid definition enter the equality, as in the source.",
+      "nonvacuity": "The finite counts are defined for every positive m and each side is a well-defined integer, so this is a substantive signed identity.",
+      "quantifiers": "The recurrence holds universally for m : ℕ with 1 ≤ m and the same m is used in each count.",
+      "scope_and_credit": "This is Hardin’s empirical conjecture in A235281 FORMULA, repeated in A235289 FORMULA, and the fixed Trureturing declaration proves the positive direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recurrence instance already involves negative terms and is interpreted in the same integer codomain as every later instance.",
+      "clause": "integer-codomain",
+      "conclusion": "Integer addition, multiplication and subtraction preserve all negative coefficients in the source identity without truncated subtraction.",
+      "definitions": "Nat.card returns the cardinality as a natural number, which is coerced to ℤ by the declared result type.",
+      "dependencies": "The count depends on the finite grid subtype and the canonical natural-to-integer coercion supplied by Mathlib.",
+      "hypotheses": "The signed recurrence requires ordinary integer subtraction and the grid predicate uses integer sums before absolute value.",
+      "nonvacuity": "Every finite legal subtype has a well-defined cardinality and its integer coercion supplies a concrete sequence value.",
+      "quantifiers": "Every count in the universal recurrence is interpreted in the integer codomain for every eligible index.",
+      "scope_and_credit": "Hardin’s empirical formula is a signed integer identity and the Blueprint theorem uses the predecessor integer-valued T.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33b001b52152dc1087731704a0e46dad104f38d0406fc0e79abce1c863f3fe20",
+  "repository": "lean4human/L4H-20261210-192349-476A-HardinA235281DiagonalRecurrence",
+  "reviewer_operation": "site-review-3-kcru7duOsH2KKbFxEdPli2EENkurgJYRh9MfvtFg0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A235281 entry heading (line 131), OFFSET (line 184), complete empirical FORMULA (line 232), diagonal CROSSREFS (line 297) and author (line 333) fix the objects, domain, full identity and attribution. A235289 lines 131, 186 and 267 confirm the same diagonal. Every mathematical condition appears in the frozen README and is anchored to the Lean target below. Both sets of decoded display formulas agree with the frozen manuscript. The independent rectangular questions and alphabet extension are accounted for separately by their original A235289 locations. The pinned proof is a later positive settlement of exactly this conjecture.",
+  "source_digest": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187",
+  "target_id": "proposition"
+}
