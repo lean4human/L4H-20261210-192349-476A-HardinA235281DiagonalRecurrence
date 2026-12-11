@@ -24,6 +24,30 @@
           "value": "给定前七项后，这条递推式确定其后各项的方阵计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first permitted base index is one and the first left-hand index is eight, since the source offset is one and the largest lag is seven.",
+        "correspondence": {
+          "conclusion": "The displayed equality has precisely the seven original coefficients and shifted arguments, and applies to each admissible left index.",
+          "correspondence": "Writing n = m + 7 identifies every term on both sides with the original empirical recurrence. The pinned Trureturing theorem has the same statement using T(m,m).",
+          "definitions": "The finite indexed grid, absolute difference of adjacent diagonal sums, and integer cardinality faithfully model the source counts.",
+          "hypotheses": "Each recurrence base index is a positive natural number, equivalent to the source starting at index one.",
+          "reviewer": "site-review-3-kcru7duOsH2KKbFxEdPli2EENkurgJYRh9MfvtFg0",
+          "scope": "The square diagonal is the original conjecture. Rectangular axis recurrences and alphabet comparisons have distinct source positions and recorded problem numbers or follow-up gaps.",
+          "source_statement": "The archived A235281 heading, offset, and sole empirical formula define the complete original conjecture, also repeated as the A235289 diagonal."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own grid, legality and count. The separately pinned upstream proof imports the rectangular recurrence whose T uses the same finite count.",
+        "domains": "Natural positive indices specify finite square arrays, with entry values zero through three and recurrence arithmetic in integers.",
+        "evidence": {
+          "audit_sha256": "65a42ca84b4c2afdf44cc0d165da1e93f4d7545ba821e91bd61cae1e25b9e474",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33b001b52152dc1087731704a0e46dad104f38d0406fc0e79abce1c863f3fe20"
+        },
+        "nonvacuity": "There are positive indices and actual legal arrays, for example the two-by-two checkerboard of zeros and twos, which extends to larger squares.",
+        "preparer": "site-publication-2d8613d6a2ddc7259267cebe481bfbaf877a4910",
+        "reviewer": "site-review-3-kcru7duOsH2KKbFxEdPli2EENkurgJYRh9MfvtFg0",
+        "source_sha256": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187",
+        "target_digest": "276f0c0a3c69b84a78ada0f9c97e5e3e282e5c2da0058b69129b51df892c18dc"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2d8613d6a2ddc7259267cebe481bfbaf877a4910",
         "sha256": "c91b9c7285e8fc74cbedfa32a19f2c5705285c0c251c0448c25fa969921a2187"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "276f0c0a3c69b84a78ada0f9c97e5e3e282e5c2da0058b69129b51df892c18dc"
     }
   }
